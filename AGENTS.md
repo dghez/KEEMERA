@@ -32,6 +32,7 @@ examples/assets/    static files for the examples
 skills/keemera/     consumer skill, shipped in the npm package
 scripts/            build helpers (fix-dts-imports.js adds .js to relative imports in dist .d.ts)
 dist/               build output, gitignored
+CHANGELOG.md        release notes (Keep a Changelog), update under [Unreleased]
 ```
 
 ## Public API surface
@@ -76,6 +77,8 @@ There is no test runner. Verify changes with `npm run typecheck`, `npm run lint`
 ## Git and releases
 
 - Commit messages use a bracketed scope: `[LIBRARY]: …`, `[EXAMPLES]: …`, `[EXAMPLES // Basic]: …`, `[DOCS]: …`.
+- Changelog: `CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning. Every user-facing change adds a line under `## [Unreleased]` in the right category (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`).
+- Before releasing, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`, add a fresh empty `## [Unreleased]` above it, and update the compare links at the bottom (`[Unreleased]` → `vX.Y.Z...HEAD`, new `[X.Y.Z]` → `vPREV...vX.Y.Z`). Commit it as `[DOCS]: Changelog X.Y.Z`.
 - Release: `npm run release -- <patch|minor|major>` bumps the version, commits `X.Y.Z`, tags `vX.Y.Z` and pushes with tags. Then `npm publish` by hand (`prepare` rebuilds `dist`).
 
 ## Skills
