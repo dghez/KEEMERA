@@ -70,7 +70,7 @@ There is no test runner. Verify changes with `npm run typecheck`, `npm run lint`
 - **Lifecycle**: expose `update(state)`, `resize(state)` and `destroy()` where they make sense so objects can be handed to a `Shepherd`. `destroy()` disposes materials, geometries, observers and listeners.
 - **Constants**: UPPER_SNAKE, frozen with `Object.freeze({ … } as const)`. Event values are `'SCOPE:NAME'` strings.
 - **Errors**: prefix messages with `[Keemera]` and say how to fix the call.
-- **GLSL**: `/* glsl */` template string, `#ifndef KEEMERA_<NAME>` include guard, 2-space indent inside.
+- **GLSL**: `/* glsl */` template string, `#ifndef KEEMERA_<NAME>` include guard, 2-space indent inside. Declare attributes, uniforms and varyings by type: `bool`, `float`, `vec2`, `vec3`, `vec4`, `sampler2D` (see the `glsl-declaration-order` skill).
 - **Comments**: sparse, short `//` lines explaining why, not what.
 
 ## Git and releases
@@ -85,5 +85,6 @@ Recipes for common changes live in `.claude/skills/`:
 - `add-shard`: new building block in `@dghez/keemera/shards`
 - `add-shader`: new GLSL snippet in `@dghez/keemera/shaders`
 - `add-event-or-helper`: new default event or priority, or a helper in `@dghez/keemera/helpers`
+- `glsl-declaration-order`: order uniforms, attributes and varyings by type in every shader
 
 `skills/keemera/SKILL.md` is for apps that **use** keemera and ships in the npm package. Update it when the public API changes.
