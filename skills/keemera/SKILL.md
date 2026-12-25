@@ -5,13 +5,20 @@ description: Build WebGL scenes with the keemera Three.js starter library. Use w
 
 # Using keemera
 
-keemera is a multi-instance Three.js starter: each `new Keemera()` is an isolated app with its own renderer, camera, scene, store, events, resources, viewport, mouse and time, driven by `gsap.ticker`. The full reference is `node_modules/keemera/README.md`; read it for any option or API not covered here.
+keemera is a multi-instance Three.js starter: each `new Keemera()` is an isolated app with its own renderer, camera, scene, store, events, resources, viewport, mouse and time, driven by `gsap.ticker`. The full reference is `node_modules/@dghez/keemera/README.md`; read it for any option or API not covered here.
 
 ## Setup
 
 ```bash
-npm i -E keemera three gsap   # pin exact: API may break before 1.0
+pnpm add -E @dghez/keemera   # -E pins the exact version
+pnpm add three gsap
 ```
+
+**Always pin the exact version.** keemera is a work in progress: until 1.0 any release, patches included, can change the API entirely.
+
+- Write `"x.y.z"` in `package.json`, never `"^x.y.z"`, `"~x.y.z"` or `"latest"`. If you find a range, tell the user and pin it to the installed version.
+- Don't upgrade it as a side effect of other work. When asked to upgrade, read the [changelog](https://github.com/dghez/KEEMERA/blob/main/CHANGELOG.md) between the two versions first, then update the code that breaks.
+- The package is `@dghez/keemera`. The unscoped `keemera` on npm is an old release, don't install it.
 
 ```js
 import Keemera, { EVENTS, PRIORITY, Shepherd } from '@dghez/keemera'

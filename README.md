@@ -1,14 +1,14 @@
 # KEEMERA
 
 > [!WARNING]
-> **Work in progress.** KEEMERA is under active development and not thoroughly tested yet. The API may change and breaking changes can land in any release until 1.0, so pin an exact version (`npm i -E keemera`) and check the changes before upgrading.
+> **Work in progress.** KEEMERA is under active development and not thoroughly tested yet. The API may change entirely and breaking changes can land in any release until 1.0, patches included. **[Pin an exact version](#install)** and read the [changelog](#changelog) before upgrading.
 
 A self-contained **Three.js starter library** for WebGL experiences. Each `new Keemera()` is an isolated app with its own renderer, camera, store, event system, viewport (size and scroll), resources and lifecycle manager, so you can run several on the same page.
 
 It runs on the **gsap ticker**, so rendering stays in sync with GSAP animations and Lenis scroll.
 
 > [!TIP]
-> **Agent friendly.** The package ships an agent skill at `node_modules/keemera/skills/keemera/SKILL.md`, matching the version you installed. Point your coding agent at it from your `AGENTS.md` / `CLAUDE.md`, or copy it into `.claude/skills/` (see [AI agents](#ai-agents)).
+> **Agent friendly.** The package ships an agent skill at `node_modules/@dghez/keemera/skills/keemera/SKILL.md`, matching the version you installed. Point your coding agent at it from your `AGENTS.md` / `CLAUDE.md`, or copy it into `.claude/skills/` (see [AI agents](#ai-agents)).
 
 ## Contents
 
@@ -26,8 +26,11 @@ It runs on the **gsap ticker**, so rendering stays in sync with GSAP animations 
 ### Install
 
 ```bash
-npm i @dghez/keemera three gsap postprocessing
+pnpm add -E @dghez/keemera           # -E pins the exact version
+pnpm add three gsap postprocessing   # peer dependencies
 ```
+
+Keep the version exact in your `package.json`: `"x.y.z"`, not `"^x.y.z"`. A `^` or `~` range accepts new patch releases, and before 1.0 those can break your app. To upgrade, read the [changelog](#changelog), then install the version you want with `pnpm add -E @dghez/keemera@<version>`.
 
 `three` (r180 or later), `gsap` and `postprocessing` (6.35 or later) are peer dependencies. `postprocessing` is required by `@dghez/keemera/shards` (the `MouseFluid` blur): install it if you import anything from there. `@monogrid/gainmap-js` is only needed if you enable gainmap support.
 
@@ -36,7 +39,7 @@ npm i @dghez/keemera three gsap postprocessing
 The library is written in TypeScript and ships its declarations; nothing to configure. Three.js has no bundled types, so install them too:
 
 ```bash
-npm i -D @types/three
+pnpm add -D @types/three
 ```
 
 Public types (`KeemeraOptions`, `Store`, `FrameState`, `Asset`, `KeemeraEventMap`, shard props, …) are exported as types from each entry point:
@@ -740,16 +743,17 @@ Add `?debug` to the example URL to turn on debug logs.
 
 Contributor guidance lives in [`AGENTS.md`](AGENTS.md), with recipes in `.claude/skills/`.
 
-The package ships a usage skill for apps built with keemera. Any agent that reads `AGENTS.md` (or `CLAUDE.md`) can pick it up with one line:
+The package ships a usage skill for apps built with keemera. Any agent that reads `AGENTS.md` (or `CLAUDE.md`) can pick it up with two lines:
 
 ```md
-When working with keemera, read node_modules/keemera/skills/keemera/SKILL.md first.
+When working with keemera, read node_modules/@dghez/keemera/skills/keemera/SKILL.md first.
+Keep @dghez/keemera pinned to an exact version and don't upgrade it unless asked: any release before 1.0 can break the API.
 ```
 
 To use it as a Claude Code skill, copy it into your project (re-run after upgrading):
 
 ```bash
-mkdir -p .claude/skills && cp -r node_modules/keemera/skills/keemera .claude/skills/
+mkdir -p .claude/skills && cp -r node_modules/@dghez/keemera/skills/keemera .claude/skills/
 ```
 
 ## Changelog

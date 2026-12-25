@@ -10,7 +10,7 @@ A self-contained, multi-instance Three.js starter library. Each `new Keemera({ w
 - Examples in `examples/basic` stay plain JavaScript.
 - Peer deps: `three >=0.180`, `gsap >=3.12`, optional `@monogrid/gainmap-js`. Runtime dep: `@use-gesture/vanilla`.
 - The loop runs on `gsap.ticker`. Each `tick()`: time/mouse/camera update → `APP_TICK` → `WEBGL_BEFORE_RENDER` → render → `WEBGL_AFTER_RENDER`.
-- Pre-1.0: breaking changes are allowed but must be reflected in the README.
+- Pre-1.0: breaking changes are allowed but must be reflected in the README. Because of that, consumers must pin an exact version: every install command in the README, skills and docs uses `pnpm add -E @dghez/keemera`, never a range.
 
 ## Layout
 
@@ -90,4 +90,4 @@ Recipes for common changes live in `.claude/skills/`:
 - `add-event-or-helper`: new default event or priority, or a helper in `@dghez/keemera/helpers`
 - `glsl-declaration-order`: order uniforms, attributes and varyings by type in every shader
 
-`skills/keemera/SKILL.md` is for apps that **use** keemera and ships in the npm package. Update it when the public API changes.
+`skills/keemera/SKILL.md` is for apps that **use** keemera and ships in the npm package. Update it when the public API changes. Any new consumer skill that covers installing or upgrading keemera must carry the same "pin the exact version" rule.

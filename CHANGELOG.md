@@ -10,6 +10,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Contributor skill `glsl-declaration-order`: order GLSL uniforms, attributes and varyings by type (`bool`, `float`, `vec2`, `vec3`, `vec4`, `sampler2D`).
 
+### Changed
+
+- Docs: the README and the `keemera` skill now tell you to pin an exact version (`pnpm add -E @dghez/keemera`), since any release before 1.0 can break the API.
+
+### Fixed
+
+- Docs: install commands and `node_modules` paths in the README and the `keemera` skill used the old package name, `keemera`, instead of `@dghez/keemera`.
+
 ## [0.1.7] - 2026-11-17
 
 ### Added
